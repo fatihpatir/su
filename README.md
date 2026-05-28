@@ -1,4 +1,3 @@
-````markdown name=README.md
 # 💧 Su Hatırlatıcı - Progressive Web App
 
 Sağlıklı yaşam için sabah 8'den akşam 10'a kadar her 2 saatte seni su içmeye hatırlatan modern bir Progressive Web App uygulaması.
@@ -13,7 +12,7 @@ Sağlıklı yaşam için sabah 8'den akşam 10'a kadar her 2 saatte seni su içm
 - ✅ **Installable** - Ana ekrana hızlı erişim için kurunabilir
 - ✅ **Basit & Kullanıcı Dostu** - Minimum tasarım, maksimum kullanışlılık
 
-## 📅 Bildirim Saati
+## 📅 Bildirim Saatleri
 
 Günlük **8 bildirim** aldığınız saatler:
 
@@ -131,4 +130,3 @@ MIT License - Açık kaynaklı ve özgürce kullanılabilir
 **Sağlıklı yaşam için su içmeyi unutma! 💧**
 
 Made with ❤️ by [Fatih Patır](https://github.com/fatihpatir)
-````
