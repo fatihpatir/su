@@ -1,5 +1,5 @@
 // Service Worker for Water Reminder PWA
-const CACHE_NAME = 'water-reminder-v1';
+const CACHE_NAME = 'water-reminder-v2';
 const urlsToCache = [
     '.',
     'index.html',
@@ -76,13 +76,15 @@ self.addEventListener('message', (event) => {
     }
 });
 
-// Periodic background sync (for future use)
+// Background sync for periodic reminders
 self.addEventListener('sync', (event) => {
-    if (event.tag === 'water-reminder-sync') {
+    if (event.tag && event.tag.startsWith('water-reminder-')) {
+        const remindersData = event.tag.replace('water-reminder-', '');
         event.waitUntil(
             self.registration.showNotification('💧 Su İçme Zamanı!', {
                 body: 'Sağlığın için su içmeyi unutma!',
-                tag: 'water-reminder'
+                tag: 'water-reminder',
+                requireInteraction: false
             })
         );
     }
@@ -104,4 +106,16 @@ self.addEventListener('notificationclick', (event) => {
             }
         })
     );
+});
+
+// Periodic background sync (every hour)
+self.addEventListener('periodicsync', (event) => {
+    if (event.tag === 'water-reminder-hourly') {
+        event.waitUntil(
+            self.registration.showNotification('💧 Su İçme Zamanı!', {
+                body: 'Sağlığın için su içmeyi unutma!',
+                requireInteraction: false
+            })
+        );
+    }
 });

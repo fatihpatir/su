@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sabah 8'den akşam 10'a kadar her 2 saatte seni su içmeye hatırlatan PWA uygulaması">
+    <meta name="description" content="Manuel bildirim saati ekleyebileceğin, özel mesajlar yazabileceğin su hatırlatıcı PWA">
     <meta name="theme-color" content="#00BCD4">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Su Hatırlatıcı">
     <meta name="apple-mobile-web-app-icon" content="icons/icon-192x192.png">
     
-    <title>Su Hatırlatıcı - Her 2 Saatte Bir</title>
+    <title>Su Hatırlatıcı - Manuel Bildirimler</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icons/icon-192x192.png">
     <link rel="apple-touch-icon" href="icons/icon-192x192.png">
@@ -36,13 +36,13 @@
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             padding: 40px;
-            max-width: 500px;
+            max-width: 600px;
             width: 100%;
-            text-align: center;
         }
 
         .logo {
             font-size: 80px;
+            text-align: center;
             margin-bottom: 20px;
             animation: bounce 2s infinite;
         }
@@ -56,12 +56,14 @@
             color: #00BCD4;
             margin-bottom: 10px;
             font-size: 28px;
+            text-align: center;
         }
 
         .subtitle {
             color: #666;
             margin-bottom: 30px;
             font-size: 14px;
+            text-align: center;
         }
 
         .status {
@@ -69,6 +71,7 @@
             border-radius: 15px;
             padding: 20px;
             margin-bottom: 30px;
+            text-align: center;
         }
 
         .status-label {
@@ -90,29 +93,73 @@
             margin-top: 15px;
         }
 
+        .add-reminder-section {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #00BCD4;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input[type="time"],
+        input[type="text"] {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="time"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #00BCD4;
+        }
+
+        input[type="time"] {
+            font-size: 16px;
+        }
+
+        input[type="text"]::placeholder {
+            color: #999;
+        }
+
         .button-group {
             display: flex;
             gap: 10px;
-            margin-bottom: 20px;
         }
 
         button {
             flex: 1;
-            padding: 15px;
+            padding: 12px;
             border: none;
-            border-radius: 12px;
-            font-size: 16px;
+            border-radius: 10px;
+            font-size: 14px;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .btn-primary {
+        .btn-add {
             background: linear-gradient(135deg, #00BCD4 0%, #0097A7 100%);
             color: white;
         }
 
-        .btn-primary:active {
+        .btn-add:active {
             transform: scale(0.95);
             box-shadow: 0 5px 15px rgba(0, 188, 212, 0.4);
         }
@@ -124,6 +171,103 @@
 
         .btn-secondary:active {
             background: #efefef;
+        }
+
+        .reminders-list {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #f0f0f0;
+        }
+
+        .reminders-title {
+            color: #00BCD4;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reminder-count {
+            background: #00BCD4;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .reminder-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #00BCD4;
+            gap: 10px;
+        }
+
+        .reminder-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .reminder-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .reminder-time {
+            font-weight: bold;
+            color: #00BCD4;
+            font-size: 16px;
+        }
+
+        .reminder-message {
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+            word-break: break-word;
+        }
+
+        .reminder-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: #f0f0f0;
+        }
+
+        .btn-edit {
+            color: #FF9800;
+        }
+
+        .btn-delete {
+            color: #f44336;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+            font-size: 13px;
         }
 
         .stats {
@@ -138,6 +282,7 @@
             border-radius: 12px;
             padding: 15px;
             border-left: 4px solid #00BCD4;
+            text-align: center;
         }
 
         .stat-number {
@@ -152,115 +297,103 @@
             margin-top: 5px;
         }
 
-        .schedule {
-            background: #f5f5f5;
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .schedule-title {
-            font-weight: bold;
-            color: #00BCD4;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        .schedule-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 8px;
-            font-size: 12px;
-        }
-
-        .schedule-item {
-            background: white;
-            padding: 8px;
-            border-radius: 8px;
-            color: #666;
-            border-left: 3px solid #00BCD4;
-        }
-
-        .schedule-item.active {
-            background: #E0F2F1;
-            border-left-color: #00695C;
-            color: #00695C;
-            font-weight: bold;
-        }
-
-        .schedule-item.passed {
-            opacity: 0.5;
-            border-left-color: #ccc;
-        }
-
-        .notification-toggle {
+        .action-buttons {
             display: flex;
-            align-items: center;
-            justify-content: center;
             gap: 10px;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
         }
 
-        .toggle-switch {
-            position: relative;
-            width: 50px;
-            height: 28px;
-            background: #ccc;
-            border-radius: 14px;
-            cursor: pointer;
-            transition: background 0.3s;
+        .action-buttons button {
+            flex: 1;
+            padding: 12px;
         }
 
-        .toggle-switch.active {
-            background: #00BCD4;
+        .btn-test {
+            background: #4CAF50;
+            color: white;
         }
 
-        .toggle-switch::after {
-            content: '';
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background: white;
-            border-radius: 12px;
-            top: 2px;
-            left: 2px;
-            transition: left 0.3s;
+        .btn-test:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
         }
 
-        .toggle-switch.active::after {
-            left: 24px;
+        .btn-reset {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-reset:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
         }
 
         .info {
             background: #E0F2F1;
             border-radius: 12px;
             padding: 15px;
-            margin-top: 20px;
             color: #00695C;
             font-size: 13px;
             line-height: 1.5;
+            margin-top: 20px;
         }
 
-        .install-prompt {
-            background: #FFF3E0;
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 20px;
-            color: #E65100;
-            font-size: 13px;
+        .edit-modal {
             display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
         }
 
-        .install-prompt.show {
-            display: block;
+        .edit-modal.show {
+            display: flex;
+        }
+
+        .edit-modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .edit-modal-title {
+            color: #00BCD4;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+        }
+
+        .btn-save {
+            background: #00BCD4;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f5f5f5;
+            color: #666;
         }
 
         @media (max-width: 600px) {
             .container {
-                padding: 30px 20px;
+                padding: 20px;
             }
 
             h1 {
@@ -275,8 +408,14 @@
                 font-size: 36px;
             }
 
-            .schedule-list {
-                grid-template-columns: 1fr 1fr;
+            .reminder-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .reminder-actions {
+                width: 100%;
+                justify-content: flex-end;
             }
         }
     </style>
@@ -285,11 +424,7 @@
     <div class="container">
         <div class="logo">💧</div>
         <h1>Su Hatırlatıcı</h1>
-        <p class="subtitle">Sabah 8'den akşam 10'a kadar her 2 saatte</p>
-
-        <div class="install-prompt" id="installPrompt">
-            📱 Uygulamayı yüklemek için <strong>Paylaş → Ana Ekrana Ekle</strong>'yi kullan
-        </div>
+        <p class="subtitle">Manuel bildirim saatleri ekle, özel mesajlar yazarını</p>
 
         <div class="status">
             <div class="status-label">ŞU ANKİ ZAMAN</div>
@@ -297,109 +432,270 @@
             <div class="next-reminder" id="nextReminder">Sonraki hatırlatma: --:--</div>
         </div>
 
-        <div class="schedule">
-            <div class="schedule-title">📅 Hatırlatma Saatleri</div>
-            <div class="schedule-list" id="scheduleList"></div>
+        <div class="add-reminder-section">
+            <div class="section-title">➕ YENİ BİLDİRİM EKLE</div>
+            <div class="input-group">
+                <input type="time" id="reminderTime" placeholder="Saat gir">
+                <input type="text" id="reminderMessage" placeholder="Mesaj yaz (opsiyonel)">
+            </div>
+            <button class="btn-add" onclick="addReminder()">Ekle</button>
         </div>
 
         <div class="stats">
             <div class="stat-card">
-                <div class="stat-number" id="drinkCount">0</div>
-                <div class="stat-label">Bugün İçilen Su</div>
+                <div class="stat-number" id="reminderCount">0</div>
+                <div class="stat-label">Bildirim Sayısı</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number" id="hoursActive">0</div>
-                <div class="stat-label">Aktif Saatler</div>
+                <div class="stat-number" id="drinkCount">0</div>
+                <div class="stat-label">Su İçtim</div>
             </div>
         </div>
 
-        <div class="button-group">
-            <button class="btn-primary" onclick="drinkWater()">💧 Su İçtim</button>
-            <button class="btn-secondary" onclick="resetToday()">🔄 Sıfırla</button>
+        <div class="reminders-list">
+            <div class="reminders-title">
+                🔔 KAYıTLi BİLDİRİMLER
+                <span class="reminder-count" id="reminderBadge">0</span>
+            </div>
+            <div id="remindersList"></div>
         </div>
 
-        <div class="notification-toggle">
-            <span style="font-size: 14px; color: #666;">Bildirimler</span>
-            <div class="toggle-switch active" id="notificationToggle" onclick="toggleNotifications()"></div>
+        <div class="action-buttons">
+            <button class="btn-secondary" onclick="drinkWater()">💧 Su İçtim</button>
+            <button class="btn-test" onclick="testNotification()">🔔 Test Bildirim</button>
+            <button class="btn-reset" onclick="resetAll()">🔄 Sıfırla</button>
         </div>
 
         <div class="info">
-            ℹ️ Her 2 saatte bir hatırlatma alacaksın (08:00 - 22:00 arası). Günde toplam 8 bildirim!
+            ℹ️ <strong>Nasıl Çalışır?</strong><br>
+            1. Saat ve mesaj gir<br>
+            2. "Ekle" butonuna bas<br>
+            3. App kapalı olsa bile o saatte bildirim alırsın<br>
+            4. Düzenle (✏️) veya Sil (🗑️) yapabilirsin
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="edit-modal" id="editModal">
+        <div class="edit-modal-content">
+            <div class="edit-modal-title">BİLDİRİMİ DÜZENLE</div>
+            <div class="input-group">
+                <input type="time" id="editTime">
+                <input type="text" id="editMessage" placeholder="Mesaj">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeEditModal()">İptal</button>
+                <button class="btn-save" onclick="saveEdit()">Kaydet</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Constants
-        const STORAGE_KEY = 'waterReminder';
-        const NOTIFICATION_ENABLED_KEY = 'notificationsEnabled';
+        const REMINDERS_KEY = 'customReminders';
         const DRINK_COUNT_KEY = 'drinkCount';
-        const HOURS_ACTIVE_KEY = 'hoursActive';
-        
-        // Reminder hours: 08:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00
-        const REMINDER_HOURS = [8, 10, 12, 14, 16, 18, 20, 22];
-
-        // State
-        let notificationsEnabled = true;
+        let reminders = [];
         let drinkCount = 0;
-        let hoursActive = new Set();
+        let editingIndex = -1;
 
-        // Initialize app
+        // Initialize
         function init() {
-            loadState();
+            loadReminders();
+            loadDrinkCount();
             updateUI();
             registerServiceWorker();
-            setupInstallPrompt();
             requestNotificationPermission();
             
             // Update time every second
             setInterval(updateUI, 1000);
             
-            // Check for reminder every minute
-            setInterval(checkReminder, 60000);
+            // Check for reminders every minute
+            setInterval(checkReminders, 60000);
         }
 
-        // Load state from localStorage
-        function loadState() {
-            const saved = localStorage.getItem(STORAGE_KEY);
+        // Load reminders from localStorage
+        function loadReminders() {
+            const saved = localStorage.getItem(REMINDERS_KEY);
+            if (saved) {
+                reminders = JSON.parse(saved);
+            } else {
+                // Default reminders
+                reminders = [
+                    { time: '08:00', message: '☀️ Günaydın! Su içme zamanı!' },
+                    { time: '10:00', message: '☕ Sabah kahvesi eşliğinde su iç!' },
+                    { time: '12:00', message: '🌤️ Öğlen saati, su içme vakti!' },
+                    { time: '14:00', message: '💪 Öğleden sonra enerjin için su iç!' },
+                    { time: '16:00', message: '⚡ Biraz daha su içersen daha enerjik olursun!' },
+                    { time: '18:00', message: '🌅 Akşam saati, su içmeyi unutma!' },
+                    { time: '20:00', message: '🌙 Gece oldu, son su içişlerini yap!' },
+                    { time: '22:00', message: '😴 Uyumadan önce bir bardak su iç!' }
+                ];
+                saveReminders();
+            }
+            reminders.sort((a, b) => a.time.localeCompare(b.time));
+        }
+
+        // Load drink count
+        function loadDrinkCount() {
+            const saved = localStorage.getItem(DRINK_COUNT_KEY);
             if (saved) {
                 const data = JSON.parse(saved);
-                // Reset if new day
-                if (data.date !== new Date().toDateString()) {
-                    drinkCount = 0;
-                    hoursActive = new Set();
-                    saveState();
+                if (data.date === new Date().toDateString()) {
+                    drinkCount = data.count || 0;
                 } else {
-                    drinkCount = data.drinkCount || 0;
-                    hoursActive = new Set(data.hoursActive || []);
+                    drinkCount = 0;
                 }
             }
-            notificationsEnabled = localStorage.getItem(NOTIFICATION_ENABLED_KEY) !== 'false';
         }
 
-        // Save state to localStorage
-        function saveState() {
-            const data = {
+        // Save reminders to localStorage
+        function saveReminders() {
+            localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders));
+        }
+
+        // Save drink count
+        function saveDrinkCount() {
+            localStorage.setItem(DRINK_COUNT_KEY, JSON.stringify({
                 date: new Date().toDateString(),
-                drinkCount,
-                hoursActive: Array.from(hoursActive)
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                count: drinkCount
+            }));
         }
 
-        // Get next reminder time
+        // Add reminder
+        function addReminder() {
+            const timeInput = document.getElementById('reminderTime');
+            const messageInput = document.getElementById('reminderMessage');
+            
+            const time = timeInput.value;
+            let message = messageInput.value.trim();
+
+            if (!time) {
+                alert('Lütfen bir saat gir!');
+                return;
+            }
+
+            if (!message) {
+                message = '💧 Su içme zamanı! Sağlığın için su içmeyi unutma!';
+            }
+
+            // Check if time already exists
+            if (reminders.some(r => r.time === time)) {
+                alert('Bu saat zaten ekli! Düzenle veya sil yapabilirsin.');
+                return;
+            }
+
+            reminders.push({ time, message });
+            reminders.sort((a, b) => a.time.localeCompare(b.time));
+            saveReminders();
+            updateUI();
+
+            timeInput.value = '';
+            messageInput.value = '';
+            alert('✅ Bildirim eklendi!');
+        }
+
+        // Delete reminder
+        function deleteReminder(index) {
+            if (confirm(`"${reminders[index].time}" saatindeki bildirimi silmek istediğine emin misin?`)) {
+                reminders.splice(index, 1);
+                saveReminders();
+                updateUI();
+            }
+        }
+
+        // Open edit modal
+        function openEditModal(index) {
+            editingIndex = index;
+            document.getElementById('editTime').value = reminders[index].time;
+            document.getElementById('editMessage').value = reminders[index].message;
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        // Close edit modal
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('show');
+            editingIndex = -1;
+        }
+
+        // Save edit
+        function saveEdit() {
+            const newTime = document.getElementById('editTime').value;
+            const newMessage = document.getElementById('editMessage').value.trim();
+
+            if (!newTime) {
+                alert('Lütfen bir saat gir!');
+                return;
+            }
+
+            if (!newMessage) {
+                alert('Lütfen bir mesaj gir!');
+                return;
+            }
+
+            // Check if new time already exists (excluding current item)
+            if (reminders.some((r, i) => r.time === newTime && i !== editingIndex)) {
+                alert('Bu saat zaten ekli!');
+                return;
+            }
+
+            reminders[editingIndex].time = newTime;
+            reminders[editingIndex].message = newMessage;
+            reminders.sort((a, b) => a.time.localeCompare(b.time));
+            saveReminders();
+            updateUI();
+            closeEditModal();
+            alert('✅ Bildirim güncellendi!');
+        }
+
+        // Drink water
+        function drinkWater() {
+            drinkCount++;
+            saveDrinkCount();
+            updateUI();
+            alert('✨ Harika! Sağlığın için teşekkürler!');
+        }
+
+        // Reset all
+        function resetAll() {
+            if (confirm('Tüm ayarları sıfırlamak istediğine emin misin? (Default bildirimler geri yüklenecek)')) {
+                reminders = [
+                    { time: '08:00', message: '☀️ Günaydın! Su içme zamanı!' },
+                    { time: '10:00', message: '☕ Sabah kahvesi eşliğinde su iç!' },
+                    { time: '12:00', message: '🌤️ Öğlen saati, su içme vakti!' },
+                    { time: '14:00', message: '💪 Öğleden sonra enerjin için su iç!' },
+                    { time: '16:00', message: '⚡ Biraz daha su içersen daha enerjik olursun!' },
+                    { time: '18:00', message: '🌅 Akşam saati, su içmeyi unutma!' },
+                    { time: '20:00', message: '🌙 Gece oldu, son su içişlerini yap!' },
+                    { time: '22:00', message: '😴 Uyumadan önce bir bardak su iç!' }
+                ];
+                drinkCount = 0;
+                saveReminders();
+                saveDrinkCount();
+                updateUI();
+                alert('✅ Sıfırlandı!');
+            }
+        }
+
+        // Test notification
+        function testNotification() {
+            sendNotification('💧 TEST BİLDİRİMİ', {
+                body: 'Bu bir test bildirimidir. Sistem çalışıyor! ✅',
+                icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect fill="%2300BCD4" width="192" height="192"/><text x="96" y="130" font-size="120" text-anchor="middle" dominant-baseline="middle">💧</text></svg>'
+            });
+        }
+
+        // Get next reminder
         function getNextReminder() {
             const now = new Date();
-            const currentHour = now.getHours();
-            const currentMinute = now.getMinutes();
+            const currentHourMin = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
 
-            for (let hour of REMINDER_HOURS) {
-                if (hour > currentHour || (hour === currentHour && 0 > currentMinute)) {
-                    return hour;
+            for (let reminder of reminders) {
+                if (reminder.time > currentHourMin) {
+                    return reminder.time;
                 }
             }
 
-            // If no reminder today, next is at 08:00 tomorrow
-            return 8;
+            // If no reminder today, next is first reminder of day
+            return reminders.length > 0 ? reminders[0].time : '--:--';
         }
 
         // Update UI
@@ -409,109 +705,59 @@
                            String(now.getMinutes()).padStart(2, '0');
             document.getElementById('currentTime').textContent = timeStr;
             
-            // Update next reminder
-            const nextHour = getNextReminder();
-            const nextHourStr = String(nextHour).padStart(2, '0') + ':00';
-            document.getElementById('nextReminder').textContent = `Sonraki hatırlatma: ${nextHourStr}`;
+            const nextReminder = getNextReminder();
+            document.getElementById('nextReminder').textContent = `Sonraki hatırlatma: ${nextReminder}`;
             
-            // Update stats
+            document.getElementById('reminderCount').textContent = reminders.length;
             document.getElementById('drinkCount').textContent = drinkCount;
-            document.getElementById('hoursActive').textContent = hoursActive.size;
+            document.getElementById('reminderBadge').textContent = reminders.length;
+
+            // Update reminders list
+            updateRemindersList();
+        }
+
+        // Update reminders list display
+        function updateRemindersList() {
+            const list = document.getElementById('remindersList');
             
-            // Update toggle switch
-            const toggle = document.getElementById('notificationToggle');
-            if (notificationsEnabled) {
-                toggle.classList.add('active');
-            } else {
-                toggle.classList.remove('active');
+            if (reminders.length === 0) {
+                list.innerHTML = '<div class="empty-state">Henüz bildirim eklenmedi.</div>';
+                return;
             }
 
-            // Update schedule
-            updateScheduleDisplay(now);
+            list.innerHTML = reminders.map((reminder, index) => `
+                <div class="reminder-item">
+                    <div class="reminder-content">
+                        <div class="reminder-time">⏰ ${reminder.time}</div>
+                        <div class="reminder-message">"${reminder.message}"</div>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="btn-icon btn-edit" onclick="openEditModal(${index})" title="Düzenle">✏️</button>
+                        <button class="btn-icon btn-delete" onclick="deleteReminder(${index})" title="Sil">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // Update schedule display
-        function updateScheduleDisplay(now) {
-            const scheduleList = document.getElementById('scheduleList');
-            scheduleList.innerHTML = '';
-            
-            const currentHour = now.getHours();
-            
-            REMINDER_HOURS.forEach(hour => {
-                const item = document.createElement('div');
-                item.className = 'schedule-item';
-                item.textContent = String(hour).padStart(2, '0') + ':00';
-                
-                if (hour === currentHour) {
-                    item.classList.add('active');
-                } else if (hour < currentHour) {
-                    item.classList.add('passed');
-                }
-                
-                scheduleList.appendChild(item);
-            });
-        }
-
-        // Drink water
-        function drinkWater() {
-            drinkCount++;
-            hoursActive.add(new Date().getHours());
-            saveState();
-            updateUI();
-            showFeedback();
-        }
-
-        // Reset today
-        function resetToday() {
-            if (confirm('Bugünün istatistiklerini sıfırlamak istediğine emin misin?')) {
-                drinkCount = 0;
-                hoursActive = new Set();
-                saveState();
-                updateUI();
-            }
-        }
-
-        // Toggle notifications
-        function toggleNotifications() {
-            notificationsEnabled = !notificationsEnabled;
-            localStorage.setItem(NOTIFICATION_ENABLED_KEY, notificationsEnabled);
-            updateUI();
-            if (notificationsEnabled) {
-                requestNotificationPermission();
-            }
-        }
-
-        // Request notification permission
-        function requestNotificationPermission() {
-            if ('Notification' in window && Notification.permission === 'default') {
-                Notification.requestPermission();
-            }
-        }
-
-        // Check if it's time for reminder
-        function checkReminder() {
+        // Check for reminders
+        function checkReminders() {
             const now = new Date();
-            const currentHour = now.getHours();
-            const currentMinute = now.getMinutes();
+            const currentHourMin = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
 
-            // Check if current time is in reminder hours and at minute 0
-            if (REMINDER_HOURS.includes(currentHour) && currentMinute === 0 && notificationsEnabled) {
-                sendNotification();
+            for (let reminder of reminders) {
+                if (reminder.time === currentHourMin) {
+                    sendNotification('💧 Su İçme Zamanı!', {
+                        body: reminder.message,
+                        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect fill="%2300BCD4" width="192" height="192"/><text x="96" y="130" font-size="120" text-anchor="middle" dominant-baseline="middle">💧</text></svg>',
+                        tag: 'water-reminder-' + reminder.time
+                    });
+                }
             }
         }
 
         // Send notification
-        function sendNotification() {
+        function sendNotification(title, options) {
             if ('Notification' in window && Notification.permission === 'granted') {
-                const title = '💧 Su İçme Zamanı!';
-                const options = {
-                    body: 'Sağlığın için su içmeyi unutma!',
-                    icon: 'icons/icon-192x192.png',
-                    badge: 'icons/badge-72x72.png',
-                    tag: 'water-reminder',
-                    requireInteraction: false
-                };
-                
                 if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
                     navigator.serviceWorker.controller.postMessage({
                         type: 'SHOW_NOTIFICATION',
@@ -524,17 +770,11 @@
             }
         }
 
-        // Show feedback
-        function showFeedback() {
-            const messages = [
-                '✨ Harika! Sağlığın için teşekkürler!',
-                '💪 Devam et, harika gidiyorsun!',
-                '🎉 Bir bardak daha içtin!',
-                '👍 Çok iyi gidiyorsun!',
-                '🌟 Sağlık senin için!'
-            ];
-            const msg = messages[Math.floor(Math.random() * messages.length)];
-            alert(msg);
+        // Request notification permission
+        function requestNotificationPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
         }
 
         // Register Service Worker
@@ -546,20 +786,12 @@
             }
         }
 
-        // Setup install prompt
-        function setupInstallPrompt() {
-            let deferredPrompt;
-            
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredPrompt = e;
-                document.getElementById('installPrompt').classList.add('show');
-            });
-
-            window.addEventListener('appinstalled', () => {
-                document.getElementById('installPrompt').classList.remove('show');
-            });
-        }
+        // Close modal on outside click
+        document.getElementById('editModal').addEventListener('click', (e) => {
+            if (e.target.id === 'editModal') {
+                closeEditModal();
+            }
+        });
 
         // Initialize on load
         document.addEventListener('DOMContentLoaded', init);
